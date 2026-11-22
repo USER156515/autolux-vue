@@ -1,8 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import ProductCard from './components/ProductCard.vue'
 
 const products = ref([])
-const status = ref('loading')        // loading | ok | error
+const status = ref('loading')
 
 // ---------- завантаження каталогу (fetch) ----------
 onMounted(async () => {
@@ -14,6 +15,7 @@ onMounted(async () => {
   } catch { status.value = 'error' }
 })
 
+function onAdd(id) { console.log('Додати в кошик:', id) }   // поки лише заглушка
 </script>
 
 <template>
@@ -29,8 +31,8 @@ onMounted(async () => {
 
     <p v-if="status === 'loading'" class="msg">Завантаження каталогу…</p>
     <p v-else-if="status === 'error'" class="msg msg--err">Не вдалося завантажити каталог. Запустіть сайт через <code>npm run dev</code>.</p>
-    <ul v-else>
-      <li v-for="p in products" :key="p.id">{{ p.name }} — {{ p.price }}</li>
-    </ul>
+    <section v-else class="grid">
+      <ProductCard v-for="p in products" :key="p.id" :product="p" @add="onAdd" />
+    </section>
   </main>
 </template>
