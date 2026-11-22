@@ -40,3 +40,11 @@ h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 28px 0 16px; }
 .link { background: none; border: 0; color: var(--muted); font-size: .85rem; }
 .link:hover { color: var(--danger); }
 
+/* фільтри */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.toolbar input { flex: 1 1 240px; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.toolbar input:focus { outline: 2px solid var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; }
+.chips button.active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+
