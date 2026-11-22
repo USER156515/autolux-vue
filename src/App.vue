@@ -1,11 +1,18 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import ProductCard from './components/ProductCard.vue'
+import CartItem from './components/CartItem.vue'
+import { money } from './utils'
 
+// ---------- стан ----------
 const products = ref([])
-const status = ref('loading')
+const status = ref('loading')        // loading | ok | error
 const category = ref('Усі')
 const query = ref('')
+const cartOpen = ref(false)
+
+// кошик зберігає лише { id, qty }; ціни й назви беремо з каталогу
+const cart = ref([])
 
 // ---------- завантаження каталогу (fetch) ----------
 onMounted(async () => {
@@ -27,8 +34,25 @@ const filtered = computed(() => {
     p.name.toLowerCase().includes(q))
 })
 
+const cartItems = computed(() =>
+  cart.value
+    .map(l => ({ product: products.value.find(p => p.id === l.id), qty: l.qty }))
+    .filter(l => l.product))
 
-function onAdd(id) { console.log('Додати в кошик:', id) }   // поки лише заглушка
+const cartCount = computed(() => cart.value.reduce((s, l) => s + l.qty, 0))
+const cartTotal = computed(() => cartItems.value.reduce((s, l) => s + l.product.price * l.qty, 0))
+
+// ---------- дії ----------
+function addToCart(id) {
+  const line = cart.value.find(l => l.id === id)
+  line ? line.qty++ : cart.value.push({ id, qty: 1 })
+}
+function increase(id) { cart.value.find(l => l.id === id).qty++ }
+function decrease(id) {
+  const line = cart.value.find(l => l.id === id)
+  line.qty > 1 ? line.qty-- : removeFromCart(id)    // «−» на 1 шт. видаляє позицію
+}
+function removeFromCart(id) { cart.value = cart.value.filter(l => l.id !== id) }
 function resetFilters() { query.value = ''; category.value = 'Усі' }
 </script>
 
@@ -36,9 +60,11 @@ function resetFilters() { query.value = ''; category.value = 'Усі' }
   <header class="header">
     <div class="container header__in">
       <a class="logo" href="#"><span class="logo__mark">AL</span>Auto<strong>Lux</strong></a>
+      <button class="cart-btn" @click="cartOpen = true" aria-label="Відкрити кошик">
+        🛒 <span v-if="cartCount" class="badge">{{ cartCount }}</span>
+      </button>
     </div>
   </header>
-
 
   <main class="container">
     <h1>Каталог автомобілів</h1>
@@ -59,8 +85,29 @@ function resetFilters() { query.value = ''; category.value = 'Усі' }
     <template v-else>
       <p class="muted">Знайдено: {{ filtered.length }}</p>
       <section class="grid">
-        <ProductCard v-for="p in filtered" :key="p.id" :product="p" @add="onAdd" />
+        <ProductCard v-for="p in filtered" :key="p.id" :product="p" @add="addToCart" />
       </section>
     </template>
   </main>
+
+  <div v-if="cartOpen" class="overlay" @click="cartOpen = false"></div>
+  <aside class="drawer" :class="{ open: cartOpen }" aria-label="Кошик">
+    <div class="drawer__head">
+      <h2>Кошик</h2>
+      <button class="link" @click="cartOpen = false" aria-label="Закрити">✕</button>
+    </div>
+    <div class="drawer__body">
+      <p v-if="!cartItems.length" class="msg">Кошик порожній. Додайте автомобіль із каталогу.</p>
+      <ul v-else class="lines">
+        <CartItem v-for="item in cartItems" :key="item.product.id" :item="item"
+          @increase="increase(item.product.id)"
+          @decrease="decrease(item.product.id)"
+          @remove="removeFromCart(item.product.id)" />
+      </ul>
+    </div>
+    <div class="drawer__foot">
+      <div class="total"><span>Разом:</span><strong>{{ money(cartTotal) }}</strong></div>
+      <button class="btn btn--block" :disabled="!cartItems.length">Оформити замовлення</button>
+    </div>
+  </aside>
 </template>
