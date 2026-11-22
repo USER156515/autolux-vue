@@ -12,7 +12,7 @@
 - Кошик зберігається в `localStorage` (`watch`) і переживає оновлення сторінки.
 - Окремі повідомлення для порожнього кошика й для «нічого не знайдено».
 - Компоненти: `ProductCard` (props → `add`), `CartItem` (props → `increase` / `decrease` / `remove`).
-- Зображення — власні SVG-ілюстрації (`public/img`), згенеровані `gen_assets.py`, тож фото не розходяться з моделлю.
+- Фото автомобілів: Wikimedia Commons (див. розділ «Джерела фото» нижче).
 
 ## Запуск
 ```bash
@@ -24,7 +24,7 @@ npm run build    # збірка в dist/
 
 ## Структура
 ```
-public/products.json, public/img/*.svg
+public/products.json, public/img/*.jpg
 src/App.vue                 стан, computed, watch, кошик
 src/components/ProductCard.vue
 src/components/CartItem.vue
@@ -33,3 +33,22 @@ src/assets/main.css
 
 ## Деплой (GitHub Pages)
 `npm run build`, далі опублікувати вміст `dist/` (`base: './'` уже налаштовано).
+
+## Джерела фото
+
+Фото взято з Wikimedia Commons. Автори й ліцензії вказані згідно з вимогами ліцензій CC.
+
+| Авто | Автор | Ліцензія | Посилання |
+|---|---|---|---|
+| Porsche 911 Carrera |  |  |  |
+| Mercedes-AMG GT 53 |  |  |  |
+| BMW M4 Competition |  |  |  |
+| Ford Mustang GT |  |  |  |
+| Land Rover Range Rover Vogue |  |  |  |
+| Audi Q7 55 TFSI |  |  |  |
+| Porsche Macan GTS |  |  |  |
+| Toyota Camry 3.5 V6 |  |  |  |
+| Mercedes-Benz E 300 |  |  |  |
+| Audi A6 45 TFSI |  |  |  |
+| Tesla Model S Plaid |  |  |  |
+| BMW i4 eDrive40 |  |  |  |

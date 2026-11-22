@@ -6,7 +6,7 @@
     "year": 2024,
     "price": 128500,
     "category": "Спорткар",
-    "image": "img/porsche-911.svg"
+    "image": "img/porsche-911.jpg"
   },
   {
     "id": "mercedes-gt-53",
@@ -15,7 +15,7 @@
     "year": 2024,
     "price": 112900,
     "category": "Спорткар",
-    "image": "img/mercedes-gt-53.svg"
+    "image": "img/mercedes-gt-53.jpg"
   },
   {
     "id": "bmw-m4",
@@ -24,7 +24,7 @@
     "year": 2023,
     "price": 94200,
     "category": "Спорткар",
-    "image": "img/bmw-m4.svg"
+    "image": "img/bmw-m4.jpg"
   },
   {
     "id": "ford-mustang",
@@ -33,7 +33,7 @@
     "year": 2023,
     "price": 58700,
     "category": "Спорткар",
-    "image": "img/ford-mustang.svg"
+    "image": "img/ford-mustang.jpg"
   },
   {
     "id": "range-rover",
@@ -42,7 +42,7 @@
     "year": 2024,
     "price": 139400,
     "category": "Позашляховик",
-    "image": "img/range-rover.svg"
+    "image": "img/range-rover.jpg"
   },
   {
     "id": "audi-q7",
@@ -51,7 +51,7 @@
     "year": 2023,
     "price": 76300,
     "category": "Позашляховик",
-    "image": "img/audi-q7.svg"
+    "image": "img/audi-q7.jpg"
   },
   {
     "id": "porsche-macan",
@@ -60,7 +60,7 @@
     "year": 2024,
     "price": 98600,
     "category": "Позашляховик",
-    "image": "img/porsche-macan.svg"
+    "image": "img/porsche-macan.jpg"
   },
   {
     "id": "toyota-camry",
@@ -69,7 +69,7 @@
     "year": 2024,
     "price": 42100,
     "category": "Седан",
-    "image": "img/toyota-camry.svg"
+    "image": "img/toyota-camry.jpg"
   },
   {
     "id": "mercedes-e300",
@@ -78,7 +78,7 @@
     "year": 2024,
     "price": 67500,
     "category": "Седан",
-    "image": "img/mercedes-e300.svg"
+    "image": "img/mercedes-e300.jpg"
   },
   {
     "id": "audi-a6",
@@ -87,7 +87,7 @@
     "year": 2023,
     "price": 61900,
     "category": "Седан",
-    "image": "img/audi-a6.svg"
+    "image": "img/audi-a6.jpg"
   },
   {
     "id": "tesla-model-s",
@@ -96,7 +96,7 @@
     "year": 2024,
     "price": 108000,
     "category": "Електромобіль",
-    "image": "img/tesla-model-s.svg"
+    "image": "img/tesla-model-s.jpg"
   },
   {
     "id": "bmw-i4",
@@ -105,6 +105,6 @@
     "year": 2024,
     "price": 89700,
     "category": "Електромобіль",
-    "image": "img/bmw-i4.svg"
+    "image": "img/bmw-i4.jpg"
   }
 ]
