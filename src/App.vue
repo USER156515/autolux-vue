@@ -1,8 +1,10 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import ProductCard from './components/ProductCard.vue'
 import CartItem from './components/CartItem.vue'
 import { money } from './utils'
+
+const STORAGE_KEY = 'autolux-cart'
 
 // ---------- стан ----------
 const products = ref([])
@@ -12,7 +14,18 @@ const query = ref('')
 const cartOpen = ref(false)
 
 // кошик зберігає лише { id, qty }; ціни й назви беремо з каталогу
-const cart = ref([])
+function loadCart() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Array.isArray(data) ? data : []
+  } catch { return [] }
+}
+const cart = ref(loadCart())
+
+// ---------- localStorage через watch ----------
+watch(cart, (value) => {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)) } catch { /* сховище недоступне */ }
+}, { deep: true })
 
 // ---------- завантаження каталогу (fetch) ----------
 onMounted(async () => {
