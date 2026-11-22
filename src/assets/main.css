@@ -1,0 +1,21 @@
+:root { --bg:#0b0e11; --surface:#161b21; --surface-2:#1d232b; --border:#252c35; --text:#e9edf2;
+  --muted:#93a0b0; --accent:#ff6b2c; --accent-hover:#ff8347; --danger:#ff4d4d; --radius:14px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Manrope', system-ui, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.container { width: min(1200px, 100% - 32px); margin-inline: auto; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 28px 0 16px; }
+.muted { color: var(--muted); font-size: .9rem; }
+
+/* шапка */
+.header { position: sticky; top: 0; z-index: 10; background: rgba(11,14,17,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.header__in { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; text-decoration: none; color: inherit; }
+.logo strong { color: var(--accent); }
+.logo__mark { background: var(--accent); color: var(--bg); font-weight: 800; border-radius: 8px; padding: 2px 8px; }
+.cart-btn { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 1.2rem; }
+.badge { position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  background: var(--accent); color: var(--bg); font-size: .8rem; font-weight: 800; line-height: 22px; text-align: center; }
+
