@@ -35,20 +35,4 @@ src/assets/main.css
 `npm run build`, далі опублікувати вміст `dist/` (`base: './'` уже налаштовано).
 
 ## Джерела фото
-
-Фото взято з Wikimedia Commons. Автори й ліцензії вказані згідно з вимогами ліцензій CC.
-
-| Авто | Автор | Ліцензія | Посилання |
-|---|---|---|---|
-| Porsche 911 Carrera |  |  |  |
-| Mercedes-AMG GT 53 |  |  |  |
-| BMW M4 Competition |  |  |  |
-| Ford Mustang GT |  |  |  |
-| Land Rover Range Rover Vogue |  |  |  |
-| Audi Q7 55 TFSI |  |  |  |
-| Porsche Macan GTS |  |  |  |
-| Toyota Camry 3.5 V6 |  |  |  |
-| Mercedes-Benz E 300 |  |  |  |
-| Audi A6 45 TFSI |  |  |  |
-| Tesla Model S Plaid |  |  |  |
-| BMW i4 eDrive40 |  |  |  |
+Фото автомобілів взято з Wikimedia Commons (вільні ліцензії CC). Автори зазначені на сторінках відповідних файлів.
