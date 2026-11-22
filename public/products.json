@@ -1,0 +1,110 @@
+[
+  {
+    "id": "porsche-911",
+    "name": "Porsche 911 Carrera",
+    "brand": "Porsche",
+    "year": 2024,
+    "price": 128500,
+    "category": "Спорткар",
+    "image": "img/porsche-911.svg"
+  },
+  {
+    "id": "mercedes-gt-53",
+    "name": "Mercedes-AMG GT 53",
+    "brand": "Mercedes-AMG",
+    "year": 2024,
+    "price": 112900,
+    "category": "Спорткар",
+    "image": "img/mercedes-gt-53.svg"
+  },
+  {
+    "id": "bmw-m4",
+    "name": "BMW M4 Competition",
+    "brand": "BMW",
+    "year": 2023,
+    "price": 94200,
+    "category": "Спорткар",
+    "image": "img/bmw-m4.svg"
+  },
+  {
+    "id": "ford-mustang",
+    "name": "Ford Mustang GT",
+    "brand": "Ford",
+    "year": 2023,
+    "price": 58700,
+    "category": "Спорткар",
+    "image": "img/ford-mustang.svg"
+  },
+  {
+    "id": "range-rover",
+    "name": "Land Rover Range Rover Vogue",
+    "brand": "Land Rover",
+    "year": 2024,
+    "price": 139400,
+    "category": "Позашляховик",
+    "image": "img/range-rover.svg"
+  },
+  {
+    "id": "audi-q7",
+    "name": "Audi Q7 55 TFSI",
+    "brand": "Audi",
+    "year": 2023,
+    "price": 76300,
+    "category": "Позашляховик",
+    "image": "img/audi-q7.svg"
+  },
+  {
+    "id": "porsche-macan",
+    "name": "Porsche Macan GTS",
+    "brand": "Porsche",
+    "year": 2024,
+    "price": 98600,
+    "category": "Позашляховик",
+    "image": "img/porsche-macan.svg"
+  },
+  {
+    "id": "toyota-camry",
+    "name": "Toyota Camry 3.5 V6",
+    "brand": "Toyota",
+    "year": 2024,
+    "price": 42100,
+    "category": "Седан",
+    "image": "img/toyota-camry.svg"
+  },
+  {
+    "id": "mercedes-e300",
+    "name": "Mercedes-Benz E 300",
+    "brand": "Mercedes-Benz",
+    "year": 2024,
+    "price": 67500,
+    "category": "Седан",
+    "image": "img/mercedes-e300.svg"
+  },
+  {
+    "id": "audi-a6",
+    "name": "Audi A6 45 TFSI",
+    "brand": "Audi",
+    "year": 2023,
+    "price": 61900,
+    "category": "Седан",
+    "image": "img/audi-a6.svg"
+  },
+  {
+    "id": "tesla-model-s",
+    "name": "Tesla Model S Plaid",
+    "brand": "Tesla",
+    "year": 2024,
+    "price": 108000,
+    "category": "Електромобіль",
+    "image": "img/tesla-model-s.svg"
+  },
+  {
+    "id": "bmw-i4",
+    "name": "BMW i4 eDrive40",
+    "brand": "BMW",
+    "year": 2024,
+    "price": 89700,
+    "category": "Електромобіль",
+    "image": "img/bmw-i4.svg"
+  }
+]

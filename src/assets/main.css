@@ -1,3 +1,4 @@
+/* Палітра і шрифт — з КП № 1 (AutoLux) */
 :root { --bg:#0b0e11; --surface:#161b21; --surface-2:#1d232b; --border:#252c35; --text:#e9edf2;
   --muted:#93a0b0; --accent:#ff6b2c; --accent-hover:#ff8347; --danger:#ff4d4d; --radius:14px; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,4 +19,9 @@ h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 28px 0 16px; }
 .cart-btn { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 1.2rem; }
 .badge { position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
   background: var(--accent); color: var(--bg); font-size: .8rem; font-weight: 800; line-height: 22px; text-align: center; }
+
+/* повідомлення про порожній стан */
+.msg { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); }
+.msg .btn { display: block; margin: 14px auto 0; }
+.msg--err { color: var(--danger); }
 
