@@ -1,8 +1,9 @@
-<script setup>
+ipt setup<script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import ProductCard from './components/ProductCard.vue'
 import CartItem from './components/CartItem.vue'
 import { money } from './utils'
+import { API_URL } from './config'
 
 const STORAGE_KEY = 'autolux-cart'
 
@@ -27,10 +28,10 @@ watch(cart, (value) => {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)) } catch { /* сховище недоступне */ }
 }, { deep: true })
 
-// ---------- завантаження каталогу (fetch) ----------
+// ---------- завантаження каталогу з PHP-бекенду (fetch) ----------
 onMounted(async () => {
   try {
-    const res = await fetch('products.json')
+    const res = await fetch(`${API_URL}/api/products`)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     products.value = await res.json()
     status.value = 'ok'
@@ -90,7 +91,7 @@ function resetFilters() { query.value = ''; category.value = 'Усі' }
     </div>
 
     <p v-if="status === 'loading'" class="msg">Завантаження каталогу…</p>
-    <p v-else-if="status === 'error'" class="msg msg--err">Не вдалося завантажити каталог. Запустіть сайт через <code>npm run dev</code>.</p>
+    <p v-else-if="status === 'error'" class="msg msg--err">Не вдалося завантажити каталог із <code>{{ API_URL }}</code>. Запустіть PHP-бекенд командою <code>npm run api</code>.</p>
     <div v-else-if="!filtered.length" class="msg">
       Нічого не знайдено за вашим запитом.
       <button class="btn" @click="resetFilters">Скинути фільтри</button>

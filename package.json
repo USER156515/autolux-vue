@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "scripts": { 
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "api": "php -S localhost:8000 -t backend/public backend/public/index.php",
+    "db:init": "php backend/database/init.php"
+   },
   "dependencies": { "vue": "^3.5.0" },
   "devDependencies": { "@vitejs/plugin-vue": "^6.0.0", "vite": "^7.0.0" }
 }
